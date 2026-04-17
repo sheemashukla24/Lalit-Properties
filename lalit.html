@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Lalit Properties - Plots, Houses, Flats in Lucknow</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #F3F4F6;
+            color: #1F2937;
+            line-height: 1.6;
+        }
+
+        /* Color Variables */
+        :root {
+            --primary: #FF9933;
+            --primary-dark: #E67E22;
+            --secondary: #1E3A8A;
+            --secondary-dark: #152C6B;
+            --hot: #EF4444;
+            --agreement: #10B981;
+            --text-dark: #1F2937;
+            --text-light: #6B7280;
+            --bg-light: #F3F4F6;
+            --white: #FFFFFF;
+            --shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+            --shadow-lg: 0 20px 40px -10px rgba(0,0,0,0.15);
+        }
+
+        /* Header Styles */
+        .header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .logo-text {
+            font-size: 1.6rem;
+            font-weight: 800;
+        }
+
+        .logo-text .first {
+            color: var(--secondary);
+        }
+
+        .logo-text .last {
+            color: var(--primary);
+        }
+
+        .logo-tagline {
+            font-size: 0.7rem;
+            color: var(--text-light);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: var(--white);
+            min-width: 200px;
+            box-shadow: var(--shadow);
+            border-radius: 8px;
+            top: 100%;
+            left: 0;
+            z-index: 1;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 0.8rem 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .dropdown-content a:hover {
+            background: var(--bg-light);
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .contact-number {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            color: var(--white);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .search-box {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 60px;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .search-box select, .search-box input {
+            padding: 1rem 1.5rem;
+            border: 1px solid #E5E7EB;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            background: var(--white);
+            min-width: 180px;
+        }
+
+        .search-btn {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .search-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Trust Badge */
+        .trust-badge {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .trust-badge span {
+            color: var(--white);
+            font-size: 0.9rem;
+        }
+
+        .trust-badge i {
+            color: var(--primary);
+            margin-right: 0.5rem;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Section Header */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            color: var(--text-dark);
+        }
+
+        .section-header h2 i {
+            color: var(--primary);
+            margin-right: 0.5rem;
+        }
+
+        .section-header a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Category Cards */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .category-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .category-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .category-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-card p {
+            color: var(--text-light);
+        }
+
+        /* Property Grid */
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .property-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .property-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .property-image {
+            position: relative;
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .badge-hot {
+            background: var(--hot);
+        }
+
+        .badge-agreement {
+            background: var(--agreement);
+        }
+
+        .badge-featured {
+            background: var(--primary);
+        }
+
+        .property-details {
+            padding: 1.5rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .location {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .features {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .btn-book {
+            background: var(--secondary);
+            color: var(--white);
+            border: none;
+            padding: 0.8rem;
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn-book:hover {
+            background: var(--secondary-dark);
+        }
+
+        /* Areas Grid */
+        .areas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .area-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .area-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .area-card h3 {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .area-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+
+        .area-stats div {
+            text-align: center;
+        }
+
+        .area-stats .number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Agreement Section */
+        .agreement-section {
+            background: linear-gradient(135deg, #10B98110, #1E3A8A10);
+            padding: 3rem;
+            border-radius: 24px;
+            margin-bottom: 3rem;
+        }
+
+        .agreement-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .agreement-feature {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--white);
+            border-radius: 16px;
+            transition: transform 0.3s;
+        }
+
+        .agreement-feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .agreement-feature i {
+            font-size: 2.5rem;
+            color: var(--agreement);
+            margin-bottom: 1rem;
+        }
+
+        /* Why Choose Us */
+        .why-choose {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 24px;
+            margin-bottom: 3rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            text-align: center;
+        }
+
+        .feature-item i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--secondary-dark);
+            color: var(--white);
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .footer-logo span {
+            color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .search-box {
+                border-radius: 16px;
+                flex-direction: column;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .trust-badge {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+    <div class="nav-container">
+        <div class="logo">
+            <i class="fas fa-home logo-icon"></i>
+            <div>
+                <div class="logo-text">
+                    <span class="first">Lalit</span> <span class="last">Properties</span>
+                </div>
+                <div class="logo-tagline">Since 2010 | Lucknow's Trusted Name</div>
+            </div>
+        </div>
+        <div class="nav-links">
+            <div class="dropdown">
+                <a href="#">Buy <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-content">
+                    <a href="#">Plots & Lands</a>
+                    <a href="#">Houses & Villas</a>
+                    <a href="#">Flats & Apartments</a>
+                </div>
+            </div>
+            <a href="#">Agreement Option</a>
+            <a href="#">Current Projects</a>
+            <a href="#">Hot Selling</a>
+            <a href="#">Contact</a>
+        </div>
+        <div class="header-icons">
+            <i class="fas fa-search"></i>
+            <span class="contact-number"><i class="fas fa-phone-alt"></i> +91 98765 43210</span>
+        </div>
+    </div>
+</header>
+
+<!-- Hero Search Section -->
+<section class="hero">
+    <h1><span>Lalit Properties</span> - Your Dream Home Awaits</h1>
+    <p>Plots | Houses | Flats | Direct Agreement Options in Lucknow</p>
+    <div class="search-box">
+        <select>
+            <option>Select Area</option>
+            <option>Gomti Nagar</option>
+            <option>Indira Nagar</option>
+            <option>Aliganj</option>
+            <option>Sultanpur Road</option>
+            <option>Shaheed Path</option>
+            <option>Amar Shaheed Path</option>
+        </select>
+        <select>
+            <option>Property Type</option>
+            <option>Plot/Land</option>
+            <option>House/Villa</option>
+            <option>Flat/Apartment</option>
+        </select>
+        <select>
+            <option>Min Price</option>
+            <option>₹20 Lakhs</option>
+            <option>₹50 Lakhs</option>
+            <option>₹1 Crore</option>
+            <option>₹2 Crore+</option>
+        </select>
+        <button class="search-btn"><i class="fas fa-search"></i> Search</button>
+    </div>
+    <div class="trust-badge">
+        <span><i class="fas fa-check-circle"></i> 500+ Happy Customers</span>
+        <span><i class="fas fa-check-circle"></i> 15+ Years Experience</span>
+        <span><i class="fas fa-check-circle"></i> RERA Registered</span>
+    </div>
+</section>
+
+<div class="container">
+    <!-- Quick Category Cards -->
+    <div class="category-grid">
+        <div class="category-card">
+            <i class="fas fa-map-marker-alt"></i>
+            <h3>📐 Plots & Lands</h3>
+            <p>45+ Plots Available</p>
+            <small>Gomti Nagar, Sultanpur Road</small>
+        </div>
+        <div class="category-card">
+            <i class="fas fa-home"></i>
+            <h3>🏠 Houses & Villas</h3>
+            <p>23+ Houses Available</p>
+            <small>Indira Nagar, Aliganj</small>
+        </div>
+        <div class="category-card">
+            <i class="fas fa-building"></i>
+            <h3>🏢 Flats & Apartments</h3>
+            <p>67+ Flats Available</p>
+            <small>All Major Areas</small>
+        </div>
+        <div class="category-card">
+            <i class="fas fa-file-signature"></i>
+            <h3>📄 Agreement Option</h3>
+            <p>12+ Options</p>
+            <small>Owner Direct | No Brokerage</small>
+        </div>
+    </div>
+
+    <!-- Hot Selling Properties -->
+    <div class="section-header">
+        <h2><i class="fas fa-fire"></i> Hot Selling Properties by Lalit Properties</h2>
+        <a href="#">View All →</a>
+    </div>
+    <div class="property-grid">
+        <div class="property-card">
+            <div class="property-image" style="background-image: url('https://placehold.co/600x400/FF9933/white?text=2BHK+Flat');">
+                <div class="badge badge-hot">🔥 Hot Deal</div>
+            </div>
+            <div class="property-details">
+                <div class="price">₹85,00,000</div>
+                <div class="title">2 BHK Luxury Flat</div>
+                <div class="location"><i class="fas fa-map-marker-alt"></i> Gomti Nagar, Lucknow</div>
+                <div class="features">
+                    <span><i class="fas fa-bed"></i> 2 Beds</span>
+                    <span><i class="fas fa-bath"></i> 2 Baths</span>
+                    <span><i class="fas fa-vector-square"></i> 1200 sqft</span>
+                </div>
+                <button class="btn-book">Enquire Now</button>
+            </div>
+        </div>
+        <div class="property-card">
+            <div class="property-image" style="background-image: url('https://placehold.co/600x400/1E3A8A/white?text=2000+sqyd+Plot');">
+                <div class="badge badge-hot">🔥 Limited Stock</div>
+            </div>
+            <div class="property-details">
+                <div class="price">₹1.2 Crore</div>
+                <div class="title">2000 sqyd Residential Plot</div>
+                <div class="location"><i class="fas fa-map-marker-alt"></i> Indira Nagar, Lucknow</div>
+                <div class="features">
+                    <span><i class="fas fa-vector-square"></i> 2000 sqyd</span>
+                    <span><i class="fas fa-road"></i> Corner Plot</span>
+                </div>
+                <button class="btn-book">Enquire Now</button>
+            </div>
+        </div>
+        <div class="property-card">
+            <div class="property-image" style="background-image: url('https://placehold.co/600x400/10B981/white?text=3BHK+Villa');">
+                <div class="badge badge-hot">🔥 Premium</div>
+            </div>
+            <div class="property-details">
+                <div class="price">₹2.1 Crore</div>
+                <div class="title">3 BHK Luxury Villa</div>
+                <div class="location"><i class="fas fa-map-marker-alt"></i> Aliganj, Lucknow</div>
+                <div class="features">
+                    <span><i class="fas fa-bed"></i> 3 Beds</span>
+                    <span><i class="fas fa-bath"></i> 3 Baths</span>
+                    <span><i class="fas fa-vector-square"></i> 2500 sqft</span>
+                </div>
+                <button class="btn-book">Enquire Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Current Projects -->
+    <div class="section-header">
+        <h2><i class="fas fa-hard-hat"></i> Lalit Properties - Current Ongoing Projects</h2>
+        <a href="#">View All →</a>
+    </div>
+    <div class="property-grid">
+        <div class="property-card">
+            <div class="property-image" style="background-image: url('https://placehold.co/600x400/FF9933/white?text=Lalit+Heights');">
+                <div class="badge badge-featured">⭐ Featured</div>
+            </div>
+            <div class="property-details">
+                <div class="price">From ₹45 Lakhs</div>
+                <div class="title">Lalit Heights - Shaheed Path</div>
+                <div class="location"><i class="fas fa-map-marker-alt"></i> Shaheed Path, Lucknow</div>
+                <div class="features">
+                    <span>📅 Possession: Mar 2026</span>
+                    <span>📊 70% Booked</span>
+                </div>
+                <button class="btn-book">Download Brochure</button>
+            </div>
+        </div>
+        <div class="property-card">
+            <div class="property-image" style="background-image: url('https://placehold.co/600x400/1E3A8A/white?text=Lalit+Greens');">
+            </div>
+            <div class="property-details">
+                <div class="price">From ₹32 Lakhs</div>
+                <div class="title">Lalit Greens - Sultanpur Road</div>
+                <div class="location"><i class="fas fa-map-marker-alt"></i> Sultanpur Road, Lucknow</div>
+                <div class="features">
+                    <span>📅 Launch: Next Month</span>
+                    <span>🏗️ Pre-launch Offer</span>
+                </div>
+                <button class="btn-book">Register Interest</button>
+            </div>
+        </div>
+        <div class="property-card">
+            <div class="property-image" style="background-image: url('https://placehold.co/600x400/10B981/white?text=Lalit+Towers');">
+            </div>
+            <div class="property-details">
+                <div class="price">From ₹1.5 Crore</div>
+                <div class="title">Lalit Riverfront Towers</div>
+                <div class="location"><i class="fas fa-map-marker-alt"></i> Gomti Nagar Extension</div>
+                <div class="features">
+                    <span>📅 Possession: Dec 2026</span>
+                    <span>⭐ Premium Flats</span>
+                </div>
+                <button class="btn-book">Schedule Site Visit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Why Choose Lalit Properties -->
+    <div class="why-choose">
+        <div class="section-header">
+            <h2><i class="fas fa-star"></i> Why Choose Lalit Properties?</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-item">
+                <i class="fas fa-shield-alt"></i>
+                <h4>100% Legal Clearance</h4>
+                <p>All properties verified with RERA & legal documents</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-hand-holding-usd"></i>
+                <h4>No Brokerage</h4>
+                <p>Direct owner agreement options available</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-clock"></i>
+                <h4>15+ Years Trust</h4>
+                <p>Serving Lucknow since 2010</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-chart-line"></i>
+                <h4>Best Price Guarantee</h4>
+                <p>Market competitive rates</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lucknow Area Wise Listings -->
+    <div class="section-header">
+        <h2><i class="fas fa-city"></i> Explore Properties by Lucknow Areas</h2>
+        <a href="#">Browse All Areas →</a>
+    </div>
+    <div class="areas-grid">
+        <div class="area-card">
+            <h3><i class="fas fa-location-dot"></i> Gomti Nagar</h3>
+            <div class="area-stats">
+                <div><span class="number">12</span><br>Plots</div>
+                <div><span class="number">6</span><br>Houses</div>
+                <div><span class="number">23</span><br>Flats</div>
+            </div>
+        </div>
+        <div class="area-card">
+            <h3><i class="fas fa-location-dot"></i> Indira Nagar</h3>
+            <div class="area-stats">
+                <div><span class="number">8</span><br>Plots</div>
+                <div><span class="number">4</span><br>Houses</div>
+                <div><span class="number">15</span><br>Flats</div>
+            </div>
+        </div>
+        <div class="area-card">
+            <h3><i class="fas fa-location-dot"></i> Aliganj</h3>
+            <div class="area-stats">
+                <div><span class="number">5</span><br>Plots</div>
+                <div><span class="number">3</span><br>Houses</div>
+                <div><span class="number">9</span><br>Flats</div>
+            </div>
+        </div>
+        <div class="area-card">
+            <h3><i class="fas fa-location-dot"></i> Sultanpur Road</h3>
+            <div class="area-stats">
+                <div><span class="number">8</span><br>Plots</div>
+                <div><span class="number">2</span><br>Houses</div>
+                <div><span class="number">7</span><br>Flats</div>
+            </div>
+        </div>
+        <div class="area-card">
+            <h3><i class="fas fa-location-dot"></i> Shaheed Path</h3>
+            <div class="area-stats">
+                <div><span class="number">6</span><br>Plots</div>
+                <div><span class="number">1</span><br>Houses</div>
+                <div><span class="number">11</span><br>Flats</div>
+            </div>
+        </div>
+        <div class="area-card">
+            <h3><i class="fas fa-location-dot"></i> Amar Shaheed Path</h3>
+            <div class="area-stats">
+                <div><span class="number">4</span><br>Plots</div>
+                <div><span class="number">2</span><br>Houses</div>
+                <div><span class="number">6</span><br>Flats</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Agreement Option Section -->
+    <div class="agreement-section">
+        <div class="section-header">
+            <h2><i class="fas fa-file-signature"></i> Agreement Option - Owner Direct</h2>
+            <span style="background: var(--agreement); color: white; padding: 0.5rem 1rem; border-radius: 50px;">No Middleman | Save Brokerage</span>
+        </div>
+        <p style="text-align: center; margin-bottom: 1rem;">"Lalit Properties brings you direct agreement with owners - Transparent & Legal"</p>
+        <div class="agreement-features">
+            <div class="agreement-feature">
+                <i class="fas fa-handshake"></i>
+                <h4>Rent with Future Purchase</h4>
+                <small>Pay rent now, buy later with agreement</small>
+            </div>
+            <div class="agreement-feature">
+                <i class="fas fa-chart-line"></i>
+                <h4>Part Payment Agreement</h4>
+                <small>Pay in easy installments</small>
+            </div>
+            <div class="agreement-feature">
+                <i class="fas fa-gavel"></i>
+                <h4>Land Agreement</h4>
+                <small>For plots with full legal support</small>
+            </div>
+            <div class="agreement-feature">
+                <i class="fas fa-balance-scale"></i>
+                <h4>Custom Legal Agreement</h4>
+                <small>As per your specific needs</small>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 2rem;">
+            <button class="search-btn" style="background: var(--agreement);">View Agreement Properties →</button>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <div class="footer-logo">Lalit <span>Properties</span></div>
+            <p style="margin-top: 1rem;">Lucknow's #1 Property Portal<br>Plots | Houses | Flats | Agreement</p>
+            <p style="margin-top: 1rem;"><i class="fas fa-map-marker-alt"></i> Hazratganj, Lucknow - 226001</p>
+        </div>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <a href="#">About Lalit Properties</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+            <a href="#">Sitemap</a>
+        </div>
+        <div class="footer-section">
+            <h3>Popular Areas</h3>
+            <a href="#">Gomti Nagar</a>
+            <a href="#">Indira Nagar</a>
+            <a href="#">Sultanpur Road</a>
+            <a href="#">Shaheed Path</a>
+            <a href="#">Aliganj</a>
+            <a href="#">Amar Shaheed Path</a>
+        </div>
+        <div class="footer-section">
+            <h3>Contact Us</h3>
+            <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+            <p><i class="fas fa-phone"></i> +91 87654 32109</p>
+            <p><i class="fas fa-envelope"></i> info@lalitproperties.com</p>
+            <p><i class="fab fa-whatsapp"></i> WhatsApp: +91 98765 43210</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Lalit Properties. All rights reserved. | RERA Registered: UPRERA-2026-001234</p>
+    </div>
+</footer>
+
+<script>
+    // Search functionality
+    document.querySelector('.search-btn').addEventListener('click', function() {
+        alert('Lalit Properties - Showing all properties matching your criteria');
+    });
+    
+    // Enquiry buttons
+    document.querySelectorAll('.btn-book').forEach(btn => {
+        btn.addEventListener('click', function() {
+            alert('Thank you for your interest in Lalit Properties! Our expert will contact you shortly.');
+        });
+    });
+    
+    // Category cards click
+    document.querySelectorAll('.category-card').forEach(card => {
+        card.addEventListener('click', function() {
+            const type = this.querySelector('h3').innerText;
+            alert(`Lalit Properties - Showing all ${type} in Lucknow`);
+        });
+    });
+    
+    // Area cards click
+    document.querySelectorAll('.area-card').forEach(area => {
+        area.addEventListener('click', function() {
+            const areaName = this.querySelector('h3').innerText;
+            alert(`Lalit Properties - Showing all properties in ${areaName}`);
+        });
+    });
+    
+    // Agreement button
+    document.querySelector('.agreement-section .search-btn').addEventListener('click', function() {
+        alert('Lalit Properties - Showing all properties available with Agreement Option');
+    });
+</script>
+
+</body>
+</html>
